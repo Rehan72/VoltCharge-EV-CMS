@@ -1,0 +1,23 @@
+{
+  "name": "voltcharge-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "VoltCharge Enterprise EV Charging Network Management Platform Monorepo",
+  "workspaces": [
+    "packages/*",
+    "apps/api",
+    "apps/ocpp-gateway",
+    "apps/driver-mobile"
+  ],
+  "scripts": {
+    "dev:memory": "concurrently -n \"API,OCPP,WEB\" -c \"teal,yellow,cyan\" \"npm --prefix backend run dev:memory\" \"npm --workspace=@voltcharge/ocpp-gateway run dev\" \"npm --prefix frontend run dev\"",
+    "dev": "concurrently -n \"API,OCPP,WEB\" -c \"teal,yellow,cyan\" \"npm --prefix backend run dev:mongodb\" \"npm --workspace=@voltcharge/ocpp-gateway run dev\" \"npm --prefix frontend run dev\"",
+    "build": "npm --workspace=@voltcharge/shared-types run build && npm --workspace=@voltcharge/shared-validators run build && npm --workspace=@voltcharge/ocpp-gateway run build && npm --prefix frontend run build",
+    "test": "npm --prefix backend test && npm --workspace=@voltcharge/ocpp-gateway test",
+    "seed": "npm --prefix backend run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "~5.7.2"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "VoltCharge",
+    "slug": "voltcharge",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "voltcharge",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#07111f"
+    }
+  }
+}
