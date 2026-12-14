@@ -44,7 +44,6 @@ Wallet balance updates use MongoDB transactions. The included Docker Compose Mon
 ```bash
 npm install
 npm --prefix backend install
-npm --prefix frontend install
 ```
 
 ### 2. Environment Variables
